@@ -1,0 +1,218 @@
+{
+  "info": {
+    "_postman_id": "edu-case-schools-api",
+    "name": "School Management System API",
+    "description": "Postman collection for School Management System API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add School",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Response format is correct', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('success', true);",
+              "    pm.expect(jsonData).to.have.property('data');",
+              "});",
+              "",
+              "pm.test('School object has required fields', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data).to.have.property('id');",
+              "    pm.expect(jsonData.data).to.have.property('name');",
+              "    pm.expect(jsonData.data).to.have.property('address');",
+              "    pm.expect(jsonData.data).to.have.property('latitude');",
+              "    pm.expect(jsonData.data).to.have.property('longitude');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \"name\": \"Delhi Public School\",\\n  \"address\": \"Sector 45, Noida, Uttar Pradesh\",\\n  \"latitude\": 28.5355,\\n  \"longitude\": 77.3910\\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/addSchool",
+          "host": ["{{baseUrl}}"],
+          "path": ["addSchool"]
+        },
+        "description": "Add a new school to the database with coordinates"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"name\": \"Delhi Public School\",\\n  \"address\": \"Sector 45, Noida\",\\n  \"latitude\": 28.5355,\\n  \"longitude\": 77.3910\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/addSchool",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["addSchool"]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [],
+          "body": "{\\n  \"success\": true,\\n  \"message\": \"School added successfully\",\\n  \"data\": {\\n    \"id\": 1,\\n    \"name\": \"Delhi Public School\",\\n    \"address\": \"Sector 45, Noida, Uttar Pradesh\",\\n    \"latitude\": 28.5355,\\n    \"longitude\": 77.3910,\\n    \"createdAt\": \"2024-04-09T10:30:00.000Z\"\\n  }\\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Schools with Distance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contains schools array', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data).to.have.property('schools');",
+              "    pm.expect(jsonData.data.schools).to.be.an('array');",
+              "});",
+              "",
+              "pm.test('Schools are sorted by distance', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var schools = jsonData.data.schools;",
+              "    for (let i = 1; i < schools.length; i++) {",
+              "        pm.expect(schools[i].distance).to.be.at.least(schools[i-1].distance);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/listSchools?latitude=28.7041&longitude=77.1025&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["listSchools"],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "28.7041"
+            },
+            {
+              "key": "longitude",
+              "value": "77.1025"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "search",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Get all schools sorted by distance from the user location (using Haversine formula)"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/listSchools?latitude=28.7041&longitude=77.1025&page=1&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["listSchools"],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "28.7041"
+                },
+                {
+                  "key": "longitude",
+                  "value": "77.1025"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [],
+          "body": "{\\n  \"success\": true,\\n  \"message\": \"Found 2 nearby schools\",\\n  \"data\": {\\n    \"schools\": [\\n      {\\n        \"id\": 1,\\n        \"name\": \"Delhi Public School\",\\n        \"address\": \"Sector 45, Noida\",\\n        \"latitude\": 28.5355,\\n        \"longitude\": 77.3910,\\n        \"distance\": 25.34,\\n        \"createdAt\": \"2024-04-09T10:30:00.000Z\"\\n      },\\n      {\\n        \"id\": 2,\\n        \"name\": \"Apex School\",\\n        \"address\": \"Sector 62, Noida\",\\n        \"latitude\": 28.5746,\\n        \"longitude\": 77.3891,\\n        \"distance\": 18.67,\\n        \"createdAt\": \"2024-04-09T11:15:00.000Z\"\\n      }\\n    ],\\n    \"pagination\": {\\n      \"page\": 1,\\n      \"limit\": 10,\\n      \"total\": 2,\\n      \"hasMore\": false\\n    },\\n    \"userLocation\": {\\n      \"latitude\": 28.7041,\\n      \"longitude\": 77.1025\\n    }\\n  }\\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get School by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/schools/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["schools", "1"]
+        },
+        "description": "Get details of a specific school"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete School",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/schools/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["schools", "1"]
+        },
+        "description": "Delete a school from the database"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

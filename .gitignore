@@ -1,0 +1,68 @@
+# =========================
+# 🔐 Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# 📦 Node Modules
+# =========================
+node_modules/
+
+# =========================
+# 🏗 Build Outputs
+# =========================
+dist/
+dist-ssr/
+build/
+coverage/
+
+# =========================
+# 📝 Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# =========================
+# ⚙️ System Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# 🧠 IDE / Editor Files
+# =========================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+
+# =========================
+# 📁 Misc
+# =========================
+*.local
+.cache/
+.temp/
+tmp/
+
+# =========================
+# 🧪 Testing
+# =========================
+coverage/
+
+# =========================
+# 🔑 Optional (if used)
+# =========================
+*.pem
+*.key
